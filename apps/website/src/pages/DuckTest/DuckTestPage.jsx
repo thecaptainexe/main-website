@@ -13,19 +13,25 @@ export default function DuckTestPage() {
   const [busy, setBusy] = useState(false);
   const [tired, setTired] = useState(false);
   const [error, setError] = useState("");
-  const [showDisclosure, setShowDisclosure] = useState(true);
+  const [showDisclosure, setShowDisclosure] = useState(() => {
+    try {
+      return window.localStorage.getItem(DISCLOSURE_KEY) !== "accepted";
+    } catch {
+      return true;
+    }
+  });
   const bottomRef = useRef(null);
-
-  useEffect(() => {
-    if (window.localStorage.getItem(DISCLOSURE_KEY) === "accepted") setShowDisclosure(false);
-  }, []);
 
   useEffect(() => {
     bottomRef.current?.scrollIntoView({ behavior: "smooth", block: "end" });
   }, [messages, busy]);
 
   const dismissDisclosure = () => {
-    window.localStorage.setItem(DISCLOSURE_KEY, "accepted");
+    try {
+      window.localStorage.setItem(DISCLOSURE_KEY, "accepted");
+    } catch {
+      // The disclosure remains dismissed for this visit if storage is unavailable.
+    }
     setShowDisclosure(false);
   };
 
