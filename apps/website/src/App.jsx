@@ -6,6 +6,7 @@ import ProjectsPage from "./pages/Projects/ProjectsPage";
 import SpreadJoyPage from "./pages/SpreadJoy/SpreadJoyPage";
 import ThemesPage from "./pages/Themes/ThemesPage";
 import ComingSoonPage from "./pages/ComingSoon/ComingSoonPage";
+import DuckTestPage from "./pages/DuckTest/DuckTestPage";
 import "./pages/Themes/Themes.css";
 import { installCursorEffects } from "@captainexe/shared/cursor-effects";
 import redirects from "../public/redirects.json";
@@ -127,6 +128,7 @@ export default function App() {
     if (path === "/project") return <ProjectsPage navigate={navigate} />;
     if (path === "/spreadjoy") return <SpreadJoyPage navigate={navigate} />;
     if (path === "/themes") return <ThemesPage navigate={navigate} />;
+    if (path === "/duck-test") return <DuckTestPage />;
     if (path === "/duck") return <ComingSoonPage title="Duck" navigate={navigate} />;
     if (path === "/themehub") return <ComingSoonPage title="ThemeHub" navigate={navigate} />;
     const redirect = redirects[path.replace(/^\/+/, "")];

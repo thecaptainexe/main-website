@@ -36,7 +36,8 @@ npm install
 | Downloads | `npm run dev:downloads` | http://localhost:5177 |
 
 Build independently with `npm run build:website`, `npm run build:changelog`,
-`npm run build:status`, `npm run build:labs`, or `npm run build:downloads`.
+`npm run build:status`, `npm run build:labs`, `npm run build:downloads`, or
+`npm run build:cdn`.
 
 ## Project structure
 
@@ -67,6 +68,9 @@ This project uses a public `.env.example` for placeholders only. Do not add real
 ```bash
 cp .env.example .env
 ```
+
+The `/duck-test` page uses the serverless handler at `apps/website/api/duck.js`.
+Set `GROQ_API_KEY` as a server-side environment variable in the website deployment; do not use a `VITE_` prefix or commit the key. Chat replies are AI-generated, and the page discloses this to visitors.
 
 ## GitHub topic-driven systems
 
