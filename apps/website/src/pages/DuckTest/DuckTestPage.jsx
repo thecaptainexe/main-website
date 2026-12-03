@@ -4,6 +4,17 @@ import "./DuckTestPage.css";
 const DUCK_IMAGE = "https://cdnjs.cloudflare.com/ajax/libs/twemoji/14.0.2/svg/1f986.svg";
 const DISCLOSURE_KEY = "duck-test-disclosure-v1";
 const MAX_MESSAGE_LENGTH = 1000;
+const DUCK_STATUSES = [
+  "contemplating the water",
+  "questioning breadcrumbs",
+  "watching ripples",
+  "avoiding responsibilities",
+  "evaluating pond politics",
+  "mildly concerned about geese",
+  "observing humanity",
+  "awaiting migration season",
+];
+const DUCK_COUNCIL_CHANCE = 0.05;
 
 export default function DuckTestPage() {
   const [messages, setMessages] = useState([
@@ -13,6 +24,7 @@ export default function DuckTestPage() {
   const [busy, setBusy] = useState(false);
   const [tired, setTired] = useState(false);
   const [error, setError] = useState("");
+  const [duckStatus] = useState(() => DUCK_STATUSES[Math.floor(Math.random() * DUCK_STATUSES.length)]);
   const [showDisclosure, setShowDisclosure] = useState(() => {
     try {
       return window.localStorage.getItem(DISCLOSURE_KEY) !== "accepted";
@@ -61,7 +73,14 @@ export default function DuckTestPage() {
         setError("The duck lost the thread. Give it another try in a moment.");
         return;
       }
-      setMessages((current) => [...current, { role: "assistant", content: result.reply }]);
+      if (Math.random() < DUCK_COUNCIL_CHANCE) {
+        setMessages((current) => [...current, {
+          role: "council",
+          content: "Three ducks approve. One duck is asleep. Proceed.",
+        }]);
+      } else {
+        setMessages((current) => [...current, { role: "assistant", content: result.reply }]);
+      }
     } catch {
       setError("The duck lost the thread. Give it another try in a moment.");
     } finally {
@@ -91,7 +110,7 @@ export default function DuckTestPage() {
         <div className="duck-chat-card">
           <div className="duck-chat-heading">
             <div className="duck-avatar-wrap"><img src={DUCK_IMAGE} alt="Cartoon duck" /></div>
-            <div><h2>Quilliam Pond</h2><p><span className="duck-status-dot" /> contemplating the water</p></div>
+            <div><h2>Quilliam Pond</h2><p><span className="duck-status-dot" /> {duckStatus}</p></div>
             <span className="duck-ai-tag">AI duck</span>
           </div>
 
@@ -107,10 +126,17 @@ export default function DuckTestPage() {
             <>
               <div className="duck-messages" aria-live="polite" aria-label="Conversation">
                 {messages.map((item, index) => (
-                  <div className={`duck-message duck-message-${item.role}`} key={`${item.role}-${index}`}>
-                    {item.role === "assistant" && <img src={DUCK_IMAGE} alt="" />}
-                    <p>{item.content}</p>
-                  </div>
+                  item.role === "council" ? (
+                    <div className="duck-council" role="status" key={`council-${index}`}>
+                      <strong>DUCK COUNCIL SUMMONED</strong>
+                      <p>{item.content}</p>
+                    </div>
+                  ) : (
+                    <div className={`duck-message duck-message-${item.role}`} key={`${item.role}-${index}`}>
+                      {item.role === "assistant" && <img src={DUCK_IMAGE} alt="" />}
+                      <p>{item.content}</p>
+                    </div>
+                  )
                 ))}
                 {busy && <div className="duck-thinking" role="status"><span /><span /><span /> The duck is considering your question</div>}
                 {error && <p className="duck-error" role="alert">{error}</p>}
@@ -124,7 +150,7 @@ export default function DuckTestPage() {
             </>
           )}
         </div>
-        <p className="duck-footnote">A fictional character created by CaptainEXE. AI-generated replies, not a human or ChatGPT.</p>
+        <p className="duck-footnote">Quilliam Pond is a fictional duck created by CaptainEXE.<br />The pond accepts no responsibility for life decisions.</p>
       </section>
 
       {showDisclosure && (
