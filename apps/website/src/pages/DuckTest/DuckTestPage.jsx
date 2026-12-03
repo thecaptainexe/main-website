@@ -111,7 +111,7 @@ export default function DuckTestPage() {
           <div className="duck-chat-heading">
             <div className="duck-avatar-wrap"><img src={DUCK_IMAGE} alt="Cartoon duck" /></div>
             <div><h2>Quilliam Pond</h2><p><span className="duck-status-dot" /> {duckStatus}</p></div>
-            <span className="duck-ai-tag">AI duck</span>
+            <span className="duck-ai-tag">CERTIFIED DUCK</span>
           </div>
 
           {tired ? (
