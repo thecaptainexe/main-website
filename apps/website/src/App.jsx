@@ -118,9 +118,18 @@ export default function App() {
   };
 
   useEffect(() => {
-    const handlePopState = () => setPath(window.location.pathname);
-    window.addEventListener("popstate", handlePopState);
-    return () => window.removeEventListener("popstate", handlePopState);
+    const syncPath = () => {
+      const currentPath = window.location.pathname;
+      if (currentPath === "/duck-test") {
+        window.history.replaceState({}, "", "/duck");
+        setPath("/duck");
+        return;
+      }
+      setPath(currentPath);
+    };
+    syncPath();
+    window.addEventListener("popstate", syncPath);
+    return () => window.removeEventListener("popstate", syncPath);
   }, []);
 
   const page = (() => {
@@ -128,8 +137,7 @@ export default function App() {
     if (path === "/project") return <ProjectsPage navigate={navigate} />;
     if (path === "/spreadjoy") return <SpreadJoyPage navigate={navigate} />;
     if (path === "/themes") return <ThemesPage navigate={navigate} />;
-    if (path === "/duck-test") return <DuckTestPage />;
-    if (path === "/duck") return <ComingSoonPage title="Duck" navigate={navigate} />;
+    if (path === "/duck" || path === "/duck-test") return <DuckTestPage />;
     if (path === "/themehub") return <ComingSoonPage title="ThemeHub" navigate={navigate} />;
     const redirect = redirects[path.replace(/^\/+/, "")];
     if (redirect) return <RedirectPage target={redirect} />;

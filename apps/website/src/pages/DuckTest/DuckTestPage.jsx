@@ -88,6 +88,13 @@ export default function DuckTestPage() {
     }
   };
 
+  const handlePromptKeyDown = (event) => {
+    if (event.key === "Enter" && !event.shiftKey && !event.nativeEvent.isComposing) {
+      event.preventDefault();
+      event.currentTarget.form?.requestSubmit();
+    }
+  };
+
   const tryAgain = () => {
     setTired(false);
     setError("");
@@ -144,7 +151,7 @@ export default function DuckTestPage() {
               </div>
               <form className="duck-compose" onSubmit={sendMessage}>
                 <label className="sr-only" htmlFor="duck-prompt">Ask the duck a question</label>
-                <textarea id="duck-prompt" value={draft} maxLength={MAX_MESSAGE_LENGTH} rows="2" placeholder="Ask the duck something..." onChange={(event) => setDraft(event.target.value)} disabled={busy} />
+                <textarea id="duck-prompt" value={draft} maxLength={MAX_MESSAGE_LENGTH} rows="2" placeholder="Ask the duck something..." onChange={(event) => setDraft(event.target.value)} onKeyDown={handlePromptKeyDown} disabled={busy} />
                 <div className="duck-compose-footer"><span>{draft.length}/{MAX_MESSAGE_LENGTH}</span><button className="duck-button" type="submit" disabled={busy || !draft.trim()}>{busy ? "Thinking..." : "Ask the duck ↗"}</button></div>
               </form>
             </>

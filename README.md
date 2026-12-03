@@ -69,7 +69,7 @@ This project uses a public `.env.example` for placeholders only. Do not add real
 cp .env.example .env
 ```
 
-The `/duck-test` page uses the serverless handler at `apps/website/api/duck.js`.
+The `/duck` page uses the serverless handler at `apps/website/api/duck.js`.
 Set `GROQ_API_KEY` as a server-side environment variable in the website deployment; do not use a `VITE_` prefix or commit the key. Chat replies are AI-generated, and the page discloses this to visitors.
 
 ## GitHub topic-driven systems
