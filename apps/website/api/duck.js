@@ -14,7 +14,7 @@ export default async function handler(request, response) {
     return reply(response, 405, { error: "The duck only answers questions." });
   }
 
-  const apiKey = process.env.GROQ_API_KEY;
+  const apiKey = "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";
   if (!apiKey) {
     return reply(response, 503, { error: "The duck is having a quiet day. Please try again later.", code: "unavailable" });
   }
