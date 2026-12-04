@@ -8,6 +8,7 @@ This npm-workspace monorepo contains:
 
 - `apps/website` → `https://thecaptainexe.me`
 - `apps/changelog` → `https://changelog.thecaptainexe.me`
+- `apps/blog` → `https://blog.thecaptainexe.com`
 - `apps/status` → `https://status.thecaptainexe.me`
 - `apps/labs` → `https://labs.thecaptainexe.me`
 - `apps/downloads` → `https://downloads.thecaptainexe.me`
@@ -31,13 +32,14 @@ npm install
 | --- | --- | --- |
 | Website | `npm run dev:website` | http://localhost:5173 |
 | Changelog | `npm run dev:changelog` | http://localhost:5174 |
+| Blog | `npm run dev:blog` | http://localhost:5179 |
 | Status | `npm run dev:status` | http://localhost:5175 |
 | Labs | `npm run dev:labs` | http://localhost:5176 |
 | Downloads | `npm run dev:downloads` | http://localhost:5177 |
 
 Build independently with `npm run build:website`, `npm run build:changelog`,
-`npm run build:status`, `npm run build:labs`, `npm run build:downloads`, or
-`npm run build:cdn`.
+`npm run build:blog`, `npm run build:status`, `npm run build:labs`,
+`npm run build:downloads`, or `npm run build:cdn`.
 
 ## Project structure
 
@@ -45,6 +47,7 @@ Build independently with `npm run build:website`, `npm run build:changelog`,
 apps/
   website/
   changelog/
+  blog/
   status/
   labs/
   downloads/
