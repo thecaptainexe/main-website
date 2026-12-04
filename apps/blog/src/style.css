@@ -1,0 +1,62 @@
+@import "@captainexe/shared/app.css";
+
+.post-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  color: var(--cx-muted);
+  font-size: 0.8rem;
+}
+
+.post-card h2 {
+  margin: 18px 0 8px;
+  font-size: clamp(1.35rem, 3vw, 1.8rem);
+}
+
+.post-card p {
+  max-width: 720px;
+  margin-bottom: 20px;
+}
+
+.read-more {
+  color: var(--cx-accent);
+  font-size: 0.82rem;
+  font-weight: 800;
+}
+
+.post-detail {
+  max-width: 820px;
+  margin: 0 auto;
+}
+
+.post-detail h1 {
+  margin-bottom: 20px;
+  font-size: clamp(2.5rem, 7vw, 5rem);
+}
+
+.post-body {
+  margin-top: 40px;
+  color: var(--cx-text);
+  font-size: 1.05rem;
+  line-height: 1.85;
+}
+
+.post-body p {
+  margin: 0 0 1.4em;
+}
+
+.not-found {
+  min-height: 50vh;
+  display: grid;
+  align-content: center;
+  justify-items: start;
+}
+
+.not-found h1 {
+  margin-bottom: 26px;
+}
+
+code {
+  color: var(--cx-text);
+}

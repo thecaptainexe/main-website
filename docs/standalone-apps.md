@@ -9,6 +9,7 @@ same install command for every project:
 | --- | --- | --- | --- |
 | Website / `thecaptainexe.me` | `apps/website` | `npm run build` | `npm install` |
 | Changelog / `changelog.thecaptainexe.me` | `apps/changelog` | `npm run build` | `npm install` |
+| Blog / `blog.thecaptainexe.com` | `apps/blog` | `npm run build` | `npm install` |
 | Status / `status.thecaptainexe.me` | `apps/status` | `npm run build` | `npm install` |
 | Labs / `labs.thecaptainexe.me` | `apps/labs` | `npm run build` | `npm install` |
 | Downloads / `downloads.thecaptainexe.me` | `apps/downloads` | `npm run build` | `npm install` |
@@ -19,6 +20,7 @@ The apps run separately in development. From the repository root:
 ```sh
 npm run dev:website    # http://localhost:5173
 npm run dev:changelog  # Vite chooses the next available port
+npm run dev:blog
 npm run dev:status
 npm run dev:labs
 npm run dev:downloads
